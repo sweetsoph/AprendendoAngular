@@ -1,0 +1,30 @@
+<hr>
+<h2>Template Binding</h2>
+<p>Angular permite que você vincule dados do componente à visualização de forma declarativa.</p>
+<ul>
+    <li>Use <b>{{ '{{}}' }}</b> para interpolação de dados.</li>
+    <li>Use <b>[property]</b> para vinculação de propriedades.</li>
+    <li>Use <b>(event)</b> para vinculação de eventos.</li>
+    <li>Use <b>[(ngModel)]</b> para vinculação bidirecional.</li>
+</ul>
+
+<h3>Interpolação</h3>
+<p>A interpolação permite que você exiba valores de propriedades do componente diretamente no template.</p>
+<p>Oi, meu nome é {{ nome }}!</p>
+
+<h3>Vinculação de Propriedades</h3>
+<p>Você pode vincular propriedades de elementos DOM a propriedades do componente usando a sintaxe [property].</p>
+<p>Eu tenho <span [class.text-blue]="idade > 19">{{ idade }}</span> anos.</p>
+<label for="hoje">Hoje é:</label>
+<input id="hoje" [value]="hoje" disabled/>
+<label for="view_aniversario">Meu aniversário é em:</label>
+<input [value]="aniversario" disabled/>
+
+<h3>Vinculação de Eventos</h3>
+<p>Você pode ouvir eventos do DOM e chamar métodos do componente usando a sintaxe (event).</p>
+<button (click)="fazerAniversario()" [disabled]="aniversario !== hoje">Fazer Aniversário!</button>
+
+<h3>Vinculação Bidirecional</h3>
+<p>Você pode usar [(ngModel)] para vinculação bidirecional, permitindo que o valor seja atualizado tanto no componente quanto na visualização.</p>
+<label for="aniversario">Aniversário:</label>
+<input id="aniversario" [(ngModel)]="aniversario" />
